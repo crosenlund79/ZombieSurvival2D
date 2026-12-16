@@ -64,3 +64,28 @@ Architecture: `docs/guides/ARCHITECTURE.md`. Tests/launch: `docs/guides/TESTING_
 - Reports distinguish: Proposed / Implemented / Tested / Remotely verified / Deferred /
   Known limitation / Windows acceptance pending. Never claim completion from source alone,
   and never claim multiplayer works merely because two clients connect.
+
+## GitHub workflow (mandatory)
+- Work only in a clone of this game's GitHub repository; if `origin` is missing or not on GitHub, stop and ask.
+- Before the first edit of a commission run `git remote get-url origin && git fetch -q origin && git status -sb` once.
+  Behind: `git merge --ff-only @{u}` (if git refuses because of local changes, stop and ask). Ahead: fine.
+  Diverged or unexpected branch: stop and ask.
+- Never overwrite or discard local work, force-push, rewrite history or silently resolve divergence.
+- When the commission is complete, commit and push the working branch unless told otherwise.
+
+## Verification and reporting
+
+- Tests (after `godot --headless --path . --import`): `bash .claude/gdt/gdt.sh run --kind test -- godot --headless --path . res://tests/run_tests.tscn`.
+- A verdict you can only read from output (import errors, manual or visual checks): record it with `bash .claude/gdt/gdt.sh result --kind test|check|build --result succeeded|failed|not_run`.
+- Exports/builds only when approved: `bash .claude/gdt/gdt.sh run --kind build -- <export command>`.
+
+<!-- >>> FrogBox GDT (managed by the GameDevTracker installer; edits inside are replaced) -->
+## FrogBox status reporting (GameDevTracker)
+
+Hooks report session activity automatically. Reporting is best-effort: if it fails or is silent, carry on and don't debug it unless asked.
+- Run real builds, compile checks and tests through the reporter so their results are recorded honestly (exit 3 = not run; pass `--dry-run` for a dry run):
+  `bash .claude/gdt/gdt.sh run --kind build|check|test -- <command>` (PowerShell tool: `powershell -NoProfile -ExecutionPolicy Bypass -File .claude/gdt/gdt.ps1 run --kind ... -- <command>`)
+- When the whole commission is finished and verified, not merely at the end of a reply: `bash .claude/gdt/gdt.sh commission completed` (same `gdt.ps1` form in PowerShell).
+- Claude Code on the web (`CLAUDE_CODE_REMOTE=true`): publishing needs the tracker repository (`tracker_repo` in `.claude/gdt/config.json`) attached to the session. At the start of your first turn, if it isn't attached yet, attach it once with `add_repo` (push access; no clone or other work in it is needed), then run `bash .claude/gdt/gdt.sh flush` to publish what the hooks queued. Later hooks publish on their own. If attaching is unavailable, refused or fails, don't try again in this session and carry on: reporting never blocks the work.
+- Never claim a build, check or test result you didn't run. Don't edit `.claude/gdt/`.
+<!-- <<< FrogBox GDT -->

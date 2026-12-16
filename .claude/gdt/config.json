@@ -1,0 +1,7 @@
+{
+  "schema": "frogbox.gdt.config/2",
+  "enabled": true,
+  "public_name": "Aftergrowth",
+  "project_id": "p-cb1b8e4ee9",
+  "tracker_repo": "crosenlund79/GameDevTracker"
+}
